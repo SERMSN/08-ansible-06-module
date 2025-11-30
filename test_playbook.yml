@@ -1,0 +1,14 @@
+---
+- name: Test my custom module
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Create test file
+      my_own_module:
+        path: "/tmp/my_test_file.txt"
+        content: "This is test content from my custom module"
+      register: result
+
+    - name: Debug result
+      debug:
+        var: result
