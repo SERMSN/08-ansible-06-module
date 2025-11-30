@@ -1,7 +1,5 @@
 # Домашнее задание к занятию 6 «Создание собственных модулей»
 
-<img src = "logo.png" width = 20%>
-
 ## Подготовка к выполнению
 
 1. Создайте пустой публичный репозиторий в своём любом проекте: `my_own_collection`.
@@ -14,7 +12,7 @@
 8. Если все шаги прошли успешно — выйдите из виртуального окружения `deactivate`.
 9. Ваше окружение настроено. Чтобы запустить его, нужно находиться в директории `ansible` и выполнить конструкцию `. venv/bin/activate && . hacking/env-setup`.
 
-[скриншот 0](08-ansible-06-module/screenshots/image_0.jpg)
+[скриншот 0](images/z0.png)
 
 ## Основная часть
 
@@ -194,71 +192,39 @@ if __name__ == '__main__':
 
 ---
 **Ответ.**
-1. Создал [`my_own_module.py`](08-ansible-06-module/my_own_module.py) файл.
+1. Создал [`my_own_module.py`](my_own_module.py) файл.
 2. check
-3. [`my_own_module.py`](08-ansible-06-module/my_own_module.py) + [`my_own_module_args.json`](08-ansible-06-module/my_own_module_args.json)
-4. `python3 -m my_own_module my_own_module_args.json`
-```json
-#Первый запуск
-{"changed": true, "invocation": {"module_args": {"path": "feniks.md", "content": "InfernoFeniks - home work 8.5"}}}
-
-#Второй запуск
-{"changed": false, "invocation": {"module_args": {"path": "feniks.md", "content": "InfernoFeniks - home work 8.5"}}}
-```
-5. [`single_task_playbook.yaml`](08-ansible-06-module/single_task_playbook.yaml)
+3. [`my_own_module.py`](my_own_module.py) + [`my_own_module_args.json`](test_args.json)
+4. [скриншот 4](images/z1-4.png)
+5. [`test_playbook.yml`](test_playbook.yml)
 ```yaml
 ---
-- name: Module testing
+- name: Test my custom module
   hosts: localhost
+  connection: local
   tasks:
+    - name: Create test file
+      my_own_module:
+        path: "/tmp/my_test_file.txt"
+        content: "This is test content from my custom module"
+      register: result
 
-  - name: Create file with context
-    my_own_module:
-      path: './feniks_playbook.txt'
-      content: "This file create by playbook"
+    - name: Debug result
+      debug:
+        var: result
 ```
-6. [скриншот 6](08-ansible-06-module/screenshots/image_6.jpg)
+6. [скриншот 6](images/z1-61.png)
+[скриншот 6](images/z1-62.png)
 7. check
-8. `ansible-galaxy collection init infernofeniks.yandex_cloud_elk`
-9. Скопировал my_own_module.py в `infernofeniks/yandex_cloud_elk/plugins/modules/`
+8. check
+9. Скопировал my_own_module.py в `/yandex_cloud_elk/plugins/modules/`
 10. check
 11. check
-12. [Collection](https://github.com/InfernoFeniks/my_own_collection)
-13. `my_own_collection/infernofeniks/yandex_cloud_elk$ ansible-galaxy collection build`
+12. [Collection](https://github.com/SERMSN/my_own_collection/tree/1.0.0)
+13. check
 14. check
-15. [скриншот 15](08-ansible-06-module/screenshots/image_15.jpg)
-16. [скриншот 16](08-ansible-06-module/screenshots/image_16.jpg)
-```yaml
----
-- name: Module testing
-  hosts: localhost
-  tasks:
-
-  - name: Create file with context
-    infernofeniks.yandex_cloud_elk.my_own_module:
-      path: './feniks_playbook.txt'
-      content: "This file create by playbook"
-```
+15. [скриншот 14 - 15](images/z1-14-15.png)
+16. [скриншот 6](images/z1-16.png)
 17. 
-    - [Collection](https://github.com/InfernoFeniks/my_own_collection)
-    - [archive](https://github.com/InfernoFeniks/my_own_collection/blob/main/infernofeniks-yandex_cloud_elk-1.0.1.tar.gz)
-
-
----
-
-## Необязательная часть
-
-1. Реализуйте свой модуль для создания хостов в Yandex Cloud.
-2. Модуль может и должен иметь зависимость от `yc`, основной функционал: создание ВМ с нужным сайзингом на основе нужной ОС. Дополнительные модули по созданию кластеров ClickHouse, MySQL и прочего реализовывать не надо, достаточно простейшего создания ВМ.
-3. Модуль может формировать динамическое inventory, но эта часть не является обязательной, достаточно, чтобы он делал хосты с указанной спецификацией в YAML.
-4. Протестируйте модуль на идемпотентность, исполнимость. При успехе добавьте этот модуль в свою коллекцию.
-5. Измените playbook так, чтобы он умел создавать инфраструктуру под inventory, а после устанавливал весь ваш стек Observability на нужные хосты и настраивал его.
-6. В итоге ваша коллекция обязательно должна содержать: clickhouse-role (если есть своя), lighthouse-role, vector-role, два модуля: my_own_module и модуль управления Yandex Cloud хостами и playbook, который демонстрирует создание Observability стека.
-
----
-
-### Как оформить решение задания
-
-Выполненное домашнее задание пришлите в виде ссылки на .md-файл в вашем репозитории.
-
----
+    - [Collection](https://github.com/SERMSN/my_own_collection)
+    - [archive](https://github.com/SERMSN/my_own_collection/blob/master/yandex_cloud_elk/my_own_namespace-yandex_cloud_elk-1.0.0.tar.gz)
